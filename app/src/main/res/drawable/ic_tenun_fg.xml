@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Lingkaran cincin luar tipis merah -->
+    <path
+        android:strokeColor="#FF1744"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M54,28A26,26 0 1,1 54,80A26,26 0 1,1 54,28Z" />
+    <!-- Motif Anyaman / Tenun Soundwave Minimalis -->
+    <path
+        android:fillColor="#FF1744"
+        android:pathData="M40,45 C40,43.3 41.3,42 43,42 C44.7,42 46,43.3 46,45 L46,63 C46,64.7 44.7,66 43,66 C41.3,66 40,64.7 40,63 Z" />
+    <path
+        android:fillColor="#FF5252"
+        android:pathData="M51,37 C51,35.3 52.3,34 54,34 C55.7,34 57,35.3 57,37 L57,71 C57,72.7 55.7,74 54,74 C52.3,74 51,72.7 51,71 Z" />
+    <path
+        android:fillColor="#FF1744"
+        android:pathData="M62,45 C62,43.3 63.3,42 65,42 C66.7,42 68,43.3 68,45 L68,63 C68,64.7 66.7,66 65,66 C63.3,66 62,64.7 62,63 Z" />
+    <!-- Garis pakan tenun horizontal menyilang -->
+    <path
+        android:strokeColor="#FF8A9E"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M36,54 L72,54" />
+</vector>

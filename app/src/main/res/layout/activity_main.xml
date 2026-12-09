@@ -11,21 +11,27 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- TOP HEADER MINIMALIS -->
+        <!-- TOP HEADER TENUN MUSIC -->
         <LinearLayout
             android:id="@+id/topHeaderBar"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="54dp"
             android:paddingHorizontal="18dp"
             android:gravity="center_vertical"
             android:background="#0D0D0F">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="10dp"
+                android:src="@mipmap/ic_launcher" />
 
             <TextView
                 android:id="@+id/tvTopHeaderTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Echo Music"
+                android:text="Tenun Music"
                 android:textColor="#FFFFFF"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -77,7 +83,7 @@
             android:layout_height="0dp"
             android:layout_weight="1">
 
-            <!-- PAGE 0: HOME (HERO CRIMSON BANNER + FLOATING RED PLAY + TOP SONGS) -->
+            <!-- PAGE 0: HOME -->
             <LinearLayout
                 android:id="@+id/pageHome"
                 android:layout_width="match_parent"
@@ -85,14 +91,13 @@
                 android:orientation="vertical"
                 android:visibility="visible">
 
-                <!-- HERO BANNER BERGRADASI MERAH -->
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="225dp">
+                    android:layout_height="210dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="198dp"
+                        android:layout_height="184dp"
                         android:background="@drawable/bg_hero_crimson_gradient"
                         android:orientation="vertical"
                         android:gravity="center"
@@ -101,7 +106,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="FEATURED MIX"
+                            android:text="TENUN AUDIO"
                             android:textColor="#FF8A9E"
                             android:textSize="11sp"
                             android:letterSpacing="0.18"
@@ -111,10 +116,10 @@
                             android:id="@+id/tvHeroArtistTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Echo Crimson"
+                            android:layout_marginTop="4dp"
+                            android:text="Tenun Music"
                             android:textColor="#FFFFFF"
-                            android:textSize="26sp"
+                            android:textSize="25sp"
                             android:textStyle="bold" />
 
                         <LinearLayout
@@ -148,38 +153,28 @@
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/subTabPlaylist"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:visibility="gone" />
-                            <TextView
-                                android:id="@+id/subTabAlbum"
-                                android:layout_width="0dp"
-                                android:layout_height="0dp"
-                                android:visibility="gone" />
+                            <TextView android:id="@+id/subTabPlaylist" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                            <TextView android:id="@+id/subTabAlbum" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- TOMBOL PLAY MERAH MELAYANG DI TENGAH BAWAH BANNER -->
                     <ImageButton
                         android:id="@+id/btnHeroPlay"
-                        android:layout_width="54dp"
-                        android:layout_height="54dp"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
                         android:layout_gravity="bottom|center_horizontal"
                         android:background="@drawable/bg_crimson_fab"
-                        android:elevation="8dp"
+                        android:elevation="6dp"
                         android:src="@drawable/ic_play"
                         android:tint="#FFFFFF" />
                 </FrameLayout>
 
-                <!-- QUICK CARDS TERSEMBUNYI UNTUK KOMPATIBILITAS ID -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:paddingHorizontal="18dp"
-                    android:paddingTop="4dp"
+                    android:paddingVertical="6dp"
                     android:gravity="center_vertical">
 
                     <TextView
@@ -195,8 +190,8 @@
                         android:id="@+id/cardTop50"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
                         android:background="@drawable/bg_search_dark_pill">
                         <TextView
                             android:layout_width="wrap_content"
@@ -217,7 +212,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:paddingHorizontal="16dp"
-                    android:paddingBottom="135dp"
+                    android:paddingBottom="156dp"
                     android:clipToPadding="false"
                     android:divider="@android:color/transparent"
                     android:dividerHeight="4dp" />
@@ -235,7 +230,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
                     android:background="@drawable/bg_search_dark_pill"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="10dp">
@@ -282,7 +277,8 @@
                 <LinearLayout
                     android:id="@+id/exploreIdleSection"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
                     android:orientation="vertical"
                     android:layout_marginTop="16dp">
 
@@ -303,7 +299,7 @@
                         <LinearLayout
                             android:id="@+id/cardCatNewRelease"
                             android:layout_width="0dp"
-                            android:layout_height="52dp"
+                            android:layout_height="48dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_search_dark_pill"
                             android:gravity="center"
@@ -320,7 +316,7 @@
                         <LinearLayout
                             android:id="@+id/cardCatCharts"
                             android:layout_width="0dp"
-                            android:layout_height="52dp"
+                            android:layout_height="48dp"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_search_dark_pill"
@@ -338,7 +334,7 @@
                         <LinearLayout
                             android:id="@+id/cardCatMoods"
                             android:layout_width="0dp"
-                            android:layout_height="52dp"
+                            android:layout_height="48dp"
                             android:layout_weight="1"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_search_dark_pill"
@@ -356,7 +352,8 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
                         android:orientation="vertical"
                         android:layout_marginTop="16dp">
                         <TextView
@@ -368,8 +365,12 @@
                         <ListView
                             android:id="@+id/lvRecentSearches"
                             android:layout_width="match_parent"
-                            android:layout_height="180dp"
-                            android:divider="@android:color/transparent" />
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="6dp"
+                            android:paddingBottom="156dp"
+                            android:clipToPadding="false"
+                            android:divider="@android:color/transparent"
+                            android:dividerHeight="4dp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -379,7 +380,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:layout_marginTop="10dp"
-                    android:paddingBottom="135dp"
+                    android:paddingBottom="156dp"
                     android:clipToPadding="false"
                     android:divider="@android:color/transparent"
                     android:dividerHeight="4dp"
@@ -411,7 +412,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:layout_marginTop="10dp"
-                    android:paddingBottom="135dp"
+                    android:paddingBottom="156dp"
                     android:clipToPadding="false"
                     android:divider="@android:color/transparent"
                     android:dividerHeight="4dp" />
@@ -423,13 +424,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:padding="18dp"
+                android:clipToPadding="false"
                 android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingBottom="135dp">
+                    android:paddingBottom="156dp">
 
                     <LinearLayout
                         android:id="@+id/rowOpenEqualizer"
@@ -523,14 +525,14 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- FLOATING MINI PLAYER DENGAN VINYL BERCAHAYA MERAH DI KANAN -->
+    <!-- FLOATING MINI PLAYER DENGAN VINYL BERCAHAYA MERAH -->
     <LinearLayout
         android:id="@+id/miniPlayer"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="66dp"
         android:layout_gravity="bottom"
         android:layout_marginHorizontal="14dp"
-        android:layout_marginBottom="64dp"
+        android:layout_marginBottom="66dp"
         android:background="@drawable/bg_mini_player_pill"
         android:elevation="12dp"
         android:gravity="center_vertical"
@@ -566,7 +568,7 @@
                 android:id="@+id/tvMiniArtist"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Echo Crimson Engine"
+                android:text="Tenun Music"
                 android:textColor="#7D7D88"
                 android:textSize="11sp"
                 android:maxLines="1"
@@ -582,12 +584,11 @@
             android:src="@drawable/ic_queue"
             android:tint="#8E8E9A" />
 
-        <!-- PIRINGAN VINYL MINI DI KANAN -->
         <FrameLayout
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_crimson_halo"
-            android:padding="5dp">
+            android:padding="4dp">
 
             <ImageView
                 android:id="@+id/ivMiniCover"
@@ -604,12 +605,13 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- BOTTOM NAVIGATION BAR DARK OBSIDIAN -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="58dp"
         android:layout_gravity="bottom"
         android:background="#0D0D0F"
+        android:elevation="8dp"
         android:orientation="horizontal"
         android:gravity="center">
 
@@ -702,21 +704,21 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- FULL PLAYER OVERLAY ("NOW PLAYING" DENGAN PIRINGAN VINYL & AURA MERAH) -->
+    <!-- FULL PLAYER OVERLAY (ELEVATION TINGGI AGAR TIDAK PERNAH TERTIMPA) -->
     <LinearLayout
         android:id="@+id/fullPlayerOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#0D0D0F"
+        android:elevation="24dp"
         android:orientation="vertical"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone">
 
-        <!-- TOP BAR NOW PLAYING -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:paddingHorizontal="18dp"
             android:gravity="center_vertical">
 
@@ -746,7 +748,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Echo Crimson Audio"
+                    android:text="Tenun Music"
                     android:textColor="#6E6E7A"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -760,48 +762,54 @@
                 android:tint="#B0B0BC" />
         </LinearLayout>
 
-        <!-- TENGAH: PIRINGAN VINYL BERPUTAR DENGAN CRIMSON HALO ATAU LIRIK -->
+        <!-- TENGAH: PIRINGAN VINYL ATAU LIRIK TERPISAH -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:padding="12dp">
-
-            <View
-                android:id="@+id/viewEchoAura"
-                android:layout_width="290dp"
-                android:layout_height="290dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_crimson_halo" />
+            android:padding="8dp">
 
             <FrameLayout
                 android:id="@+id/vinylDiscContainer"
-                android:layout_width="238dp"
-                android:layout_height="238dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_vinyl_ring"
-                android:padding="6dp">
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:layout_gravity="center">
 
-                <ImageView
-                    android:id="@+id/ivFullCover"
+                <View
+                    android:id="@+id/viewEchoAura"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@mipmap/ic_launcher" />
+                    android:background="@drawable/bg_crimson_halo" />
 
-                <!-- LUBANG TENGAH PIRINGAN VINYL -->
-                <View
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                <FrameLayout
+                    android:layout_width="210dp"
+                    android:layout_height="210dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/bg_vinyl_center_hole" />
+                    android:background="@drawable/bg_vinyl_ring"
+                    android:padding="5dp">
+
+                    <ImageView
+                        android:id="@+id/ivFullCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_launcher" />
+
+                    <View
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_vinyl_center_hole" />
+                </FrameLayout>
             </FrameLayout>
 
             <ScrollView
                 android:id="@+id/lyricsContainer"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="#0D0D0F"
                 android:paddingHorizontal="24dp"
+                android:paddingVertical="8dp"
                 android:visibility="gone">
                 <TextView
                     android:id="@+id/tvLyricsBody"
@@ -815,7 +823,7 @@
             </ScrollView>
         </FrameLayout>
 
-        <!-- INFO LAGU RATA KIRI + TOMBOL FAVORIT & UNDUH DI KANAN -->
+        <!-- INFO LAGU RATA KIRI + TOMBOL FAVORIT & UNDUH -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -833,9 +841,9 @@
                     android:id="@+id/tvFullTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Blinding Lights"
+                    android:text="Tenun Music"
                     android:textColor="#FFFFFF"
-                    android:textSize="23sp"
+                    android:textSize="22sp"
                     android:textStyle="bold"
                     android:singleLine="true"
                     android:ellipsize="marquee"
@@ -845,8 +853,8 @@
                     android:id="@+id/tvFullArtist"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="The Weeknd"
+                    android:layout_marginTop="3dp"
+                    android:text="Pilih lagu untuk memulai"
                     android:textColor="#7D7D88"
                     android:textSize="14sp"
                     android:maxLines="1"
@@ -871,11 +879,11 @@
                 android:tint="#FF1744" />
         </LinearLayout>
 
-        <!-- PROGRESS BAR MERAH + WAKTU -->
+        <!-- PROGRESS BAR MERAH -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:paddingHorizontal="22dp"
             android:orientation="vertical">
 
@@ -912,12 +920,12 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- TOMBOL KONTROL UTAMA DENGAN LINGKARAN MERAH DI TENGAH -->
+        <!-- KONTROL UTAMA -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:paddingHorizontal="26dp"
+            android:layout_marginTop="12dp"
+            android:paddingHorizontal="24dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -931,17 +939,17 @@
 
             <ImageButton
                 android:id="@+id/btnFullPrev"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="18dp"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginHorizontal="16dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_prev"
                 android:tint="#FFFFFF" />
 
             <ImageButton
                 android:id="@+id/btnFullPlayPause"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
                 android:background="@drawable/bg_crimson_fab"
                 android:elevation="10dp"
                 android:src="@drawable/ic_play_dark"
@@ -949,9 +957,9 @@
 
             <ImageButton
                 android:id="@+id/btnFullNext"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="18dp"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginHorizontal="16dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_next"
                 android:tint="#FFFFFF" />
@@ -968,15 +976,15 @@
         <com.rebase.ytmdl.SpectrumVisualizerView
             android:id="@+id/spectrumView"
             android:layout_width="match_parent"
-            android:layout_height="26dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="22dp"
+            android:layout_marginTop="8dp"
             android:layout_marginHorizontal="32dp" />
 
-        <!-- TAB LYRICS & UP NEXT MELENGKUNG DI BAGIAN BAWAH -->
+        <!-- TAB LYRICS & UP NEXT -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="46dp"
+            android:layout_marginTop="6dp"
             android:background="@drawable/bg_lyrics_tab_bump"
             android:gravity="center"
             android:orientation="horizontal">
@@ -1006,17 +1014,16 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Lyrics / Mix"
+                android:text="Mix Terkait"
                 android:textColor="#7D7D88"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- DRAWER MIX BAWAH -->
         <LinearLayout
             android:id="@+id/playerBottomDrawerContent"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="210dp"
             android:background="#15151A"
             android:orientation="vertical"
             android:padding="14dp"
@@ -1056,9 +1063,12 @@
         android:id="@+id/queueOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F20D0D0F"
+        android:background="#F50D0D0F"
+        android:elevation="28dp"
         android:orientation="vertical"
         android:padding="18dp"
+        android:clickable="true"
+        android:focusable="true"
         android:visibility="gone">
 
         <LinearLayout
@@ -1119,8 +1129,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#F50D0D0F"
+        android:elevation="28dp"
         android:orientation="vertical"
         android:padding="18dp"
+        android:clickable="true"
+        android:focusable="true"
         android:visibility="gone">
 
         <LinearLayout

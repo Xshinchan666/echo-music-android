@@ -23,7 +23,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import com.rebase.ytmdl.core.ResolvedAudioSource
 import java.io.File
 
@@ -55,7 +55,7 @@ class MusicPlaybackService : Service() {
     var currentStreamUrl: String? = null
 
     var currentTitle: String = "Belum ada lagu diputar"
-    var currentArtist: String = "Echo Music Engine"
+    var currentArtist: String = "Tenun Music"
     var currentCover: Bitmap? = null
     var isRepeatOne: Boolean = false
     var isShuffle: Boolean = false
@@ -160,7 +160,7 @@ class MusicPlaybackService : Service() {
             .setConnectTimeoutMs(8000)
             .setReadTimeoutMs(10000)
 
-        val mediaSource = ProgressiveMediaSource.Factory(httpFactory)
+        val mediaSource = DefaultMediaSourceFactory(httpFactory)
             .createMediaSource(MediaItem.fromUri(Uri.parse(resolved.streamUrl)))
 
         player.stop()
@@ -251,7 +251,7 @@ class MusicPlaybackService : Service() {
             val metaTitle = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
             val metaArtist = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
             currentTitle = if (!metaTitle.isNullOrBlank()) metaTitle else file.nameWithoutExtension
-            currentArtist = if (!metaArtist.isNullOrBlank()) metaArtist else "Artis Offline"
+            currentArtist = if (!metaArtist.isNullOrBlank()) metaArtist else "Koleksi Offline"
             val artBytes = mmr.embeddedPicture
             currentCover = if (artBytes != null) {
                 BitmapFactory.decodeByteArray(artBytes, 0, artBytes.size)
@@ -260,7 +260,7 @@ class MusicPlaybackService : Service() {
             }
         } catch (_: Exception) {
             currentTitle = file.nameWithoutExtension
-            currentArtist = "Artis Offline"
+            currentArtist = "Koleksi Offline"
             currentCover = null
         } finally {
             try { mmr.release() } catch (_: Exception) {}
@@ -313,7 +313,7 @@ class MusicPlaybackService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 "ytm_bg_player",
-                "Pemutar Musik Notifikasi",
+                "Pemutar Tenun Music",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 setShowBadge(false)
@@ -354,7 +354,7 @@ class MusicPlaybackService : Service() {
         val notif = NotificationCompat.Builder(this, "ytm_bg_player")
             .setContentTitle(currentTitle)
             .setContentText("$currentArtist • ${if (playing) "Sedang Diputar" else "Dijeda"}")
-            .setSubText(if (currentStreamUrl != null) "Media3 ExoPlayer • Echo" else "Echo Offline")
+            .setSubText("Tenun Music")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setLargeIcon(coverBmp)
             .setContentIntent(openAppIntent)

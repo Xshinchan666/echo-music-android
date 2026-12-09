@@ -416,13 +416,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<ListView>(R.id.lvRecentSearches).apply {
             adapter = recentAdapter
             setOnItemClickListener { _, _, pos, _ ->
-                val q = recentQueries.getOrNull(pos) ?: return@setOnItemClickListener
-                post {
-                    val et = findViewById<EditText>(R.id.etSearchUrl)
-                    et.setText(q)
-                    et.setSelection(q.length)
-                    searchTracks(q)
-                }
+                if (pos < 0 || pos >= recentQueries.size) return@setOnItemClickListener
+                val q = recentQueries[pos]
+                val et = findViewById<EditText>(R.id.etSearchUrl)
+                et.setText(q)
+                et.setSelection(q.length)
+                searchTracks(q)
             }
         }
 
@@ -512,7 +511,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             tvTopHeaderTitle.text = when (tab) {
-                0 -> "Echo Music"
+                0 -> "Tenun Music"
                 1 -> "Telusuri"
                 2 -> "Koleksi"
                 else -> "Pengaturan"
@@ -818,6 +817,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun toggleLyricsDisplay(show: Boolean) {
         lyricsVisible = show
+        findViewById<View>(R.id.vinylDiscContainer)?.visibility = if (lyricsVisible) View.GONE else View.VISIBLE
         ivFullCover.visibility = if (lyricsVisible) View.GONE else View.VISIBLE
         lyricsContainer.visibility = if (lyricsVisible) View.VISIBLE else View.GONE
         btnToggleLyrics.setColorFilter(if (lyricsVisible) Color.parseColor("#FF1744") else Color.WHITE)
@@ -835,6 +835,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openPlayerWithEchoAnimation() {
+        miniPlayer.visibility = View.GONE
         if (fullPlayerOverlay.visibility != View.VISIBLE) {
             fullPlayerOverlay.alpha = 0f
             fullPlayerOverlay.translationY = 140f
@@ -850,6 +851,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun closePlayerWithEchoAnimation() {
+        miniPlayer.visibility = View.VISIBLE
         fullPlayerOverlay.animate()
             .alpha(0f)
             .translationY(140f)
@@ -1164,7 +1166,7 @@ class MainActivity : AppCompatActivity() {
         return engineReady
     }
 
-    private fun downloadUrl(rawUrl: String, displayTitle: String = "Lagu Echo Music") {
+    private fun downloadUrl(rawUrl: String, displayTitle: String = "Lagu Tenun Music") {
         if (!waitUntilEngineReady(8000L)) {
             Toast.makeText(this, "Mesin unduhan belum siap, coba sesaat lagi.", Toast.LENGTH_SHORT).show()
             return
