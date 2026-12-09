@@ -493,7 +493,7 @@ class MainActivity : AppCompatActivity() {
 
             topHeaderBar.visibility = if (tab == 1) View.GONE else View.VISIBLE
 
-            val active = Color.parseColor("#FF4069")
+            val active = Color.parseColor("#FF1744")
             val inactive = Color.parseColor("#8E929F")
             val pills = listOf(ivHome, ivExplore, ivLibrary, ivProfile)
             val labels = listOf(tvHome, tvExplore, tvLibrary, tvProfile)
@@ -640,13 +640,13 @@ class MainActivity : AppCompatActivity() {
             val svc = musicService ?: return@setOnClickListener
             svc.isShuffle = !svc.isShuffle
             animateBounce(btnFullShuffle)
-            btnFullShuffle.setColorFilter(if (svc.isShuffle) Color.parseColor("#FF4069") else Color.parseColor("#B0B4C0"))
+            btnFullShuffle.setColorFilter(if (svc.isShuffle) Color.parseColor("#FF1744") else Color.parseColor("#B0B4C0"))
         }
         btnFullRepeat.setOnClickListener {
             val svc = musicService ?: return@setOnClickListener
             svc.isRepeatOne = !svc.isRepeatOne
             animateBounce(btnFullRepeat)
-            btnFullRepeat.setColorFilter(if (svc.isRepeatOne) Color.parseColor("#FF4069") else Color.parseColor("#B0B4C0"))
+            btnFullRepeat.setColorFilter(if (svc.isRepeatOne) Color.parseColor("#FF1744") else Color.parseColor("#B0B4C0"))
         }
 
         btnToggleLyrics.setOnClickListener { btn ->
@@ -710,8 +710,8 @@ class MainActivity : AppCompatActivity() {
                 return
             }
             activeBottomDrawerTab = idx
-            tabUpNext.setTextColor(if (idx == 0) Color.parseColor("#FF4069") else Color.parseColor("#A8ACB8"))
-            tabRelated.setTextColor(if (idx == 1) Color.parseColor("#FF4069") else Color.parseColor("#A8ACB8"))
+            tabUpNext.setTextColor(if (idx == 0) Color.parseColor("#FF1744") else Color.parseColor("#A8ACB8"))
+            tabRelated.setTextColor(if (idx == 1) Color.parseColor("#FF1744") else Color.parseColor("#A8ACB8"))
 
             tvBottomDrawerHeader.text = if (idx == 0) "Mix Berikutnya" else "Lagu Terkait"
             lvPlayerBottomMix.visibility = View.VISIBLE
@@ -820,7 +820,7 @@ class MainActivity : AppCompatActivity() {
         lyricsVisible = show
         ivFullCover.visibility = if (lyricsVisible) View.GONE else View.VISIBLE
         lyricsContainer.visibility = if (lyricsVisible) View.VISIBLE else View.GONE
-        btnToggleLyrics.setColorFilter(if (lyricsVisible) Color.parseColor("#FF4069") else Color.WHITE)
+        btnToggleLyrics.setColorFilter(if (lyricsVisible) Color.parseColor("#FF1744") else Color.WHITE)
         if (lyricsVisible) fetchLyricsForCurrentTrack()
     }
 
@@ -864,7 +864,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun extractDominantColor(bmp: Bitmap?): Int {
-        if (bmp == null) return Color.parseColor("#FF4069")
+        if (bmp == null) return Color.parseColor("#FF1744")
         return try {
             val scaled = Bitmap.createScaledBitmap(bmp, 16, 16, true)
             var r = 0L; var g = 0L; var b = 0L; var count = 0L
@@ -881,7 +881,7 @@ class MainActivity : AppCompatActivity() {
                 (b / count).toInt().coerceIn(65, 240)
             )
         } catch (_: Exception) {
-            Color.parseColor("#FF4069")
+            Color.parseColor("#FF1744")
         }
     }
 
@@ -950,7 +950,7 @@ class MainActivity : AppCompatActivity() {
         tvMiniArtist.text = "Memuat stream audio..."
         tvFullTitle.text = track.title
         tvFullArtist.text = track.artist
-        btnPlayerDownload.setColorFilter(Color.parseColor("#FF4069"))
+        btnPlayerDownload.setColorFilter(Color.parseColor("#FF1744"))
         openPlayerWithEchoAnimation()
 
         ioPool.execute {
@@ -1029,14 +1029,16 @@ class MainActivity : AppCompatActivity() {
         spectrumView.isActive = playing
 
         btnPlayerDownload.setColorFilter(
-            if (svc.currentFile != null) Color.parseColor("#4CAF50") else Color.parseColor("#FF4069")
+            if (svc.currentFile != null) Color.parseColor("#4CAF50") else Color.parseColor("#FF1744")
         )
 
         val cover = svc.currentCover
         applyEchoDynamicBackdrop(cover)
+        updateVinylSpinAnimation(playing)
         if (cover != null) {
-            ivMiniCover.setImageBitmap(cover)
-            ivFullCover.setImageBitmap(cover)
+            val circleBmp = toCircularBitmap(cover)
+            ivMiniCover.setImageBitmap(circleBmp)
+            ivFullCover.setImageBitmap(circleBmp)
         } else {
             ivMiniCover.setImageResource(R.mipmap.ic_launcher)
             ivFullCover.setImageResource(R.mipmap.ic_launcher)
@@ -1080,7 +1082,7 @@ class MainActivity : AppCompatActivity() {
 
             if (idx == activeIdx) {
                 activeStartOffset = start
-                ssb.setSpan(ForegroundColorSpan(Color.parseColor("#FF4069")), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ssb.setSpan(ForegroundColorSpan(Color.parseColor("#FF1744")), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 ssb.setSpan(StyleSpan(Typeface.BOLD), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 ssb.setSpan(RelativeSizeSpan(1.18f), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
             } else if (idx < activeIdx) {
@@ -1209,7 +1211,7 @@ class MainActivity : AppCompatActivity() {
                     btnPlayerDownload.setColorFilter(Color.parseColor("#4CAF50"))
                     showSystemDownloadNotification(notifId, trackTitle, "Unduhan selesai • Tersimpan di Koleksi", 100, false)
                 } else {
-                    btnPlayerDownload.setColorFilter(Color.parseColor("#FF4069"))
+                    btnPlayerDownload.setColorFilter(Color.parseColor("#FF1744"))
                     showSystemDownloadNotification(notifId, trackTitle, "Unduhan gagal • Coba lagi", 0, false)
                 }
             }
@@ -1284,4 +1286,39 @@ class MainActivity : AppCompatActivity() {
             serviceBound = false
         }
     }
+
+    private var vinylSpinAnimator: ObjectAnimator? = null
+
+    private fun toCircularBitmap(src: Bitmap): Bitmap {
+        val size = minOf(src.width, src.height)
+        val x = (src.width - size) / 2
+        val y = (src.height - size) / 2
+        val squared = Bitmap.createBitmap(src, x, y, size, size)
+        val out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(out)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        val shader = android.graphics.BitmapShader(squared, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
+        paint.shader = shader
+        val r = size / 2f
+        canvas.drawCircle(r, r, r, paint)
+        return out
+    }
+
+    private fun updateVinylSpinAnimation(isPlaying: Boolean) {
+        val disc = findViewById<View>(R.id.vinylDiscContainer) ?: return
+        if (vinylSpinAnimator == null) {
+            vinylSpinAnimator = ObjectAnimator.ofFloat(disc, View.ROTATION, 0f, 360f).apply {
+                duration = 14000L
+                repeatCount = ObjectAnimator.INFINITE
+                interpolator = android.view.animation.LinearInterpolator()
+            }
+        }
+        if (isPlaying) {
+            if (vinylSpinAnimator?.isPaused == true) vinylSpinAnimator?.resume()
+            else if (vinylSpinAnimator?.isRunning != true) vinylSpinAnimator?.start()
+        } else {
+            if (vinylSpinAnimator?.isRunning == true) vinylSpinAnimator?.pause()
+        }
+    }
+
 }
